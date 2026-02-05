@@ -6,9 +6,12 @@ services:
     #image: openwrt-docker
 
     environment:
+      # Use USB-to-Ethernet adapter as WAN interface
+      WAN_IF: "eth1"
+
       # Define which physical or virtual WAN Ethernet interfaces shall be attach direct to OpenWrt
       # If unset -> host
-      WAN_IF: "host" # Usage of container host Ethernet connection as WAN.
+      #WAN_IF: "host" # Usage of container host Ethernet connection as WAN.
                      # WARNING: Bad performance because of user space Ethernet implementation (SLIRP).
                      # QEMUs default network configuration network: 10.0.2.0/24 incl. DHCP, DNS, NAT
                      # See https://wiki.qemu.org/Documentation/Networking for more details
@@ -139,6 +142,8 @@ services:
     # It is not recommend to restart this container automatically.
     # If the container stops it intended by the user or something really serious happens.
     #restart: on-failure
+    # Although, to automatically start on system boot uncomment the following line.
+    restart: unless-stopped
 
     # Give the container some time to shutdown
     stop_grace_period: 2m

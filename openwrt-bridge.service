@@ -1,0 +1,24 @@
+# systemd requires the file to be at the right place:
+# sudo cp openwrt-bridge.service /etc/systemd/system/
+
+# Then enabe it with:
+# sudo systemctl daemon-reload
+# sudo systemctl enable openwrt-bridge.service
+
+# Test without reboot:
+# sudo systemctl start openwrt-bridge.service
+# sudo systemctl status openwrt-bridge.service
+
+[Unit]
+Description=Custom bridge for OpenWRT container
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/tt/git/openwrt-docker/setup-openwrt-bridge.sh
+RemainAfterExit=true
+
+[Install]
+WantedBy=multi-user.target

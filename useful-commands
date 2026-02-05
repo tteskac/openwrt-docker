@@ -1,0 +1,14 @@
+# Check the status of the service
+sudo systemctl status openwrt-bridge.service
+
+# Show full logs for the service
+sudo journalctl -u openwrt-bridge.service -b
+
+
+
+
+# NOTE:
+# Optional: had to mask GPU services to skip boot delay (90s timeout).
+# sudo systemctl mask dev-dri-card0.device
+# sudo systemctl mask dev-dri-renderD128.device
+
